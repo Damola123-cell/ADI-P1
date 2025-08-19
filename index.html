@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADI Bakery — Freshly Baked Daily</title>
+  <meta name="description" content="ADI Bakery. Artisan breads, pastries, cakes and coffee. Freshly baked daily. Order pickup or delivery." />
+  <style>
+    :root{
+      --bg:#fff9f3;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --brand:#e07a5f;   /* warm orange */
+      --brand-2:#3d405b; /* deep slate */
+      --accent:#81b29a;  /* sage */
+      --radius:14px;
+      --shadow:0 10px 30px rgba(31,41,55,.08);
+      --container:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+
+    .container{max-width:var(--container);margin-inline:auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.75);backdrop-filter: blur(8px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#f2cc8f);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px}
+    nav a{font-weight:600;color:var(--brand-2);text-decoration:none;padding:8px;border-radius:10px}
+    nav a:hover{background:#fef3c7}
+    .cta{background:linear-gradient(90deg,var(--brand),#f2cc8f);color:#fff !important;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-block:28px}
+    .hero-card{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .eyebrow{color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.04em}
+    .hero h2{font-size:34px;margin:8px 0 10px}
+    .lead{color:var(--muted)}
+    .hero-aside{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding-block:30px}
+    h3{font-size:26px}
+    .muted{color:var(--muted)}
+
+    /* Menu grid */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+    .card .body{padding:14px}
+    .price{font-weight:800;color:var(--brand-2)}
+
+    /* Promo band */
+    .band{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#fff,#fdebd8);border:1px dashed #f2cc8f;padding:14px;border-radius:12px}
+
+    /* Testimonials */
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .quote{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:16px}
+    input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#fff}
+    textarea{min-height:120px}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(0,0,0,.06);padding:22px 0;margin-top:14px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .quotes{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .mobile-toggle{display:inline-block}
+    }
+    @media (max-width:560px){
+      .grid-3,.quotes{grid-template-columns:1fr}
+      .container{padding:18px}
+    }
+
+    /* micro-interactions */
+    .card:hover{transform:translateY(-5px);transition:transform .18s ease}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.06);background:#fff;text-decoration:none;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),#f2cc8f);color:#fff;border:none}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:18px}
+    .modal .panel{max-width:820px;width:100%;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:16px}
+    .show{display:flex}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">ADI</div>
+        <div>
+          <h1>ADI Bakery</h1>
+          <div class="muted">Artisan breads • Pastries • Cakes • Coffee</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#order">Order</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+      <button id="mobileToggle" class="mobile-toggle" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Freshly baked every morning</div>
+        <h2>Warm breads, flaky pastries, and cakes made with love.</h2>
+        <p class="lead">Discover our artisan selection crafted from quality ingredients. Order ahead for pickup or get doorstep delivery.</p>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn primary" href="#order">Order now</a>
+          <a class="btn" href="#menu">See today’s menu</a>
+          <a class="btn" href="#contact">Visit us</a>
+        </div>
+        <div class="band" style="margin-top:14px">
+          <div><strong>Morning special:</strong> Buy 3 croissants, get 1 free (before 11am)</div>
+          <a class="btn" href="#menu">Grab the deal</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <img alt="Fresh bakery table" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=60">
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h3>About Golden Crust</h3>
+      <p class="muted" style="margin-top:8px">Family-owned bakery serving the community with small-batch breads and pastries. We combine traditional methods with modern flavors and sustainable sourcing.</p>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><img alt="Sourdough" src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1200&q=60"><div class="body"><strong>Sourdough</strong><p class="muted">72-hour fermentation for a deep, tangy flavor.</p></div></div>
+        <div class="card"><img alt="Croissants" src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=1200&q=60"><div class="body"><strong>Butter croissants</strong><p class="muted">Hundreds of layers, light and flaky.</p></div></div>
+        <div class="card"><img alt="Cakes" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=60"><div class="body"><strong>Celebration cakes</strong><p class="muted">Custom designs for birthdays and events.</p></div></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <h3>Customer favorites</h3>
+      <p class="muted" style="margin-top:6px">A peek into our best-sellers. Ask in-store for the full daily menu.</p>
+      <div class="grid-3" style="margin-top:12px">
+        <article class="card item" data-title="Almond Croissant" data-price="$3.50" data-desc="Buttery, flaky croissant filled with almond frangipane and topped with toasted almonds." data-img="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=1200&q=60">
+          <img alt="Almond croissant" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=60">
+          <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Almond Croissant</strong><span class="price">$3.50</span></div><p class="muted">Layered pastry with almond cream.</p><div style="margin-top:8px"><button class="btn" data-action="details">View</button> <button class="btn primary" data-action="order">Add</button></div></div>
+        </article>
+        <article class="card item" data-title="Sourdough Loaf" data-price="$4.00" data-desc="Slow-fermented sourdough with a crisp crust and airy crumb." data-img="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1200&q=60">
+          <img alt="Sourdough loaf" src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1200&q=60">
+          <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Sourdough Loaf</strong><span class="price">$4.00</span></div><p class="muted">Naturally leavened classic.</p><div style="margin-top:8px"><button class="btn" data-action="details">View</button> <button class="btn primary" data-action="order">Add</button></div></div>
+        </article>
+        <article class="card item" data-title="Chocolate Cake Slice" data-price="$3.00" data-desc="Rich cocoa sponge layered with silky ganache." data-img="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=60">
+          <img alt="Chocolate cake" src="https://images.unsplash.com/photo-1607473129019-c9f07a6c05b8?auto=format&fit=crop&w=1200&q=60">
+          <div class="body"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Chocolate Cake Slice</strong><span class="price">$3.00</span></div><p class="muted">Moist and indulgent chocolate.</p><div style="margin-top:8px"><button class="btn" data-action="details">View</button> <button class="btn primary" data-action="order">Add</button></div></div>
+        </article>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#" id="downloadMenu">Download full menu (PDF)</a>
+        <a class="btn" href="#order">Catering & custom cakes</a>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <h3>From our oven</h3>
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card"><img alt="Breads" src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1200&q=60"></div>
+        <div class="card"><img alt="Pastries" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=60"></div>
+        <div class="card"><img alt="Cookies" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=60"></div>
+      </div>
+    </section>
+
+    <!-- ORDER / CTA -->
+    <section id="order">
+      <h3>Order pickup or delivery</h3>
+      <p class="muted" style="margin-top:6px">Tell us what you'd like and when. We'll confirm by WhatsApp or email.</p>
+      <form id="orderForm" class="card" style="padding:14px;max-width:720px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label class="muted">Your name<input type="text" id="o_name" placeholder="Full name" required></label>
+          <label class="muted">Email<input type="email" id="o_email" placeholder="you@example.com" required></label>
+          <label class="muted">Phone / WhatsApp<input type="tel" id="o_phone" placeholder="+234 800 000 0000" required></label>
+          <label class="muted">Pickup or delivery<select id="o_type"><option>Pickup</option><option>Delivery</option></select></label>
+          <label class="muted" style="grid-column:1/-1">Order details<textarea id="o_items" placeholder="E.g., 2x sourdough, 4x croissant, delivery at 3pm"></textarea></label>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+          <div id="orderStatus" class="muted" aria-live="polite"></div>
+          <div style="display:flex;gap:8px"><button type="reset" class="btn">Reset</button><button type="submit" class="btn primary">Submit order</button></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3>Visit & contact</h3>
+      <div class="contact-grid" style="margin-top:10px">
+        <form id="contactForm" class="card" novalidate style="padding:14px">
+          <label class="muted">Name<input type="text" id="c_name" placeholder="Your name"></label>
+          <label class="muted">Email<input type="email" id="c_email" placeholder="you@example.com"></label>
+          <label class="muted">Message<textarea id="c_message" placeholder="How can we help?"></textarea></label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div class="muted">We usually reply within 1 business day.</div>
+            <div style="display:flex;gap:8px"><button type="reset" class="btn">Reset</button><button type="submit" class="btn primary">Send</button></div>
+          </div>
+          <div id="formStatus" class="muted" style="margin-top:8px" aria-live="polite"></div>
+        </form>
+        <aside class="card" style="padding:14px">
+          <h4>ADI Bakery</h4>
+          <p class="muted">123 Market Street, Lagos</p>
+          <p class="muted"><strong>Hours:</strong> Mon–Sat 7:00–18:00 • Sun 8:00–15:00</p>
+          <p class="muted"><strong>Call:</strong> <a href="tel:+2349155086380">+234 9155 08 6380</a></p>
+          <p class="muted"><strong>Email:</strong> <a href="mailto:allidamolaibrahim@gmail.com">allidamolaibrahim@gmail.com</a></p>
+          <p class="muted"><strong>WhatsApp:</strong> <a id="waLink" href="https://wa.me/2349155086380" target="_blank">Chat with us</a></p>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="#">Instagram</a>
+            <a class="btn" href="#">Facebook</a>
+            <a class="btn" href="#">X</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <span id="year"></span> ADI Bakery • All rights reserved</div>
+        <div class="muted">Privacy • Terms • Accessibility</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel">
+      <button id="closeModal" class="btn" style="float:right">Close</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile menu
+      const mobileToggle = document.getElementById('mobileToggle');
+      let navOpen = false; let menuEl;
+      mobileToggle?.addEventListener('click',()=>{
+        navOpen = !navOpen; mobileToggle.setAttribute('aria-expanded', String(navOpen));
+        if(navOpen){
+          menuEl = document.createElement('div');
+          Object.assign(menuEl.style,{position:'fixed',top:'64px',right:'18px',background:'#fff',padding:'12px',borderRadius:'12px',boxShadow:'0 10px 30px rgba(0,0,0,.1)'});
+          menuEl.innerHTML = '<a href="#about" style="display:block;padding:8px;color:#3d405b">About</a>'+
+            '<a href="#menu" style="display:block;padding:8px;color:#3d405b">Menu</a>'+
+            '<a href="#gallery" style="display:block;padding:8px;color:#3d405b">Gallery</a>'+
+            '<a href="#order" style="display:block;padding:8px;color:#3d405b">Order</a>'+
+            '<a href="#contact" style="display:block;padding:8px;color:#3d405b">Contact</a>';
+          document.body.appendChild(menuEl);
+        } else { menuEl?.remove(); }
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',(ev)=>{
+          const id=a.getAttribute('href');
+          if(id && id.length>1){ ev.preventDefault(); document.querySelector(id)?.scrollIntoView({behavior:'smooth'}); }
+          menuEl?.remove(); mobileToggle?.setAttribute('aria-expanded','false');
+        });
+      });
+
+      // Modal logic for menu items
+      const modal=document.getElementById('modal');
+      const modalContent=document.getElementById('modalContent');
+      const closeModal=document.getElementById('closeModal');
+      function openModal(title,desc,img,price){
+        modalContent.innerHTML = `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start"><img style="width:320px;height:220px;object-fit:cover;border-radius:10px" src="${img}" alt="${title}"><div><h3 style="margin:0 0 6px">${title} <span style=\"color:#3d405b;font-size:16px\">${price||''}</span></h3><p class="muted">${desc}</p></div></div>`;
+        modal.classList.add('show'); modal.setAttribute('aria-hidden','false'); closeModal.focus();
+      }
+      function closeFn(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+      closeModal.addEventListener('click', closeFn);
+      modal.addEventListener('click',(e)=>{ if(e.target===modal) closeFn(); });
+
+      document.querySelectorAll('.item [data-action="details"]').forEach(btn=>{
+        btn.addEventListener('click',(e)=>{
+          const el=e.currentTarget.closest('.item');
+          openModal(el.dataset.title, el.dataset.desc, el.dataset.img, el.dataset.price);
+        });
